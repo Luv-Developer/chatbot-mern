@@ -11,6 +11,7 @@ const supabasekey = process.env.SUPABASEKEY
 const {createClient} = require("@supabase/supabase-js")
 const supabase = createClient(supabaseurl,supabasekey)
 const SECRETKEY = process.env.SECRETKEY
+const cors = require("cors")
 
 app.use(express.json())
 app.use(express.static(path.join(__dirname,"public")))
@@ -131,6 +132,13 @@ app.get("/homepage",(req,res)=>{
 app.get("/chat",isloggedin,(req,res)=>{
     res.render("chat")
 })
+app.use(cors({
+  origin: [
+    'http://localhost:5000',
+    'https://your-frontend-domain.vercel.app'
+  ],
+  credentials: true
+}));
 app.listen(PORT,()=>{
     console.log(`App is listening at ${PORT}`)
 })
