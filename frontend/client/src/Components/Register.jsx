@@ -1,7 +1,7 @@
 const Register = () =>{
     return(
         <>
-        <a href = "http://localhost:3000/register">Register</a>
+        <a href = "http://localhost:5000/register">Register</a>
         </>
     )
 }

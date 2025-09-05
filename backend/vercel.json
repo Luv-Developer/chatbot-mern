@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/server.js",
+      "methods": ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD"]
+    }
+  ],
+  "env": {
+    "SUPABASE_URL": "https://ufvdaxtemiqvastybqhl.supabase.co",
+    "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVmdmRheHRlbWlxdmFzdHlicWhsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY2MzAxNzIsImV4cCI6MjA3MjIwNjE3Mn0.93IElgkl4KSMRriGKyAybA8mFYO22GyCT-0MLXcbBo4"
+  }
+}
